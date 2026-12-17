@@ -6,6 +6,10 @@ Abra `index.html` direto no navegador (funciona offline) ou use a versão public
 
 Cópia pessoal do caderno, com o bloco das leis municipais de Marabá completo (Leis 17.361/2009, 17.384/2009, 17.431/2010, 17.811/2017, 18.163/2022, 18.165/2022, 18.220/2023 e 18.362/2024).
 
+## Mapas mentais
+
+A aba **Mapas** tem um mapa mental por matéria, feito a partir das aulas do caderno: cada tópico vira um ramo com o essencial e o ponto-chave, e tocar no nome do tópico abre a aula. Os dados ficam em `dados/mapas.js` e o desenho em `js/mapas.js` (só HTML e CSS, sem biblioteca). `mapas-mentais.pdf` é a versão para imprimir em A4.
+
 ## Progresso online (Supabase)
 
 Com `js/config.js` vazio, o caderno salva só no aparelho (localStorage). Preenchido, aparece o botão **☁ Entrar** no topo: com e-mail e senha, o progresso é salvo na nuvem e somado entre aparelhos. O aparelho continua guardando uma cópia, então funciona sem internet e sincroniza quando a conexão volta.

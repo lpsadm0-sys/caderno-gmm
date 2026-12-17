@@ -30,6 +30,7 @@ fechou:["Lição do dia fechada! Amanhã: {t}.","Terminou! Descansa que a memór
 dificil:["Sei que {t} é mais chata pra você. Por isso mesmo, um passo de cada vez.","{t} hoje. Vamos na manha, que dá."],
 fraco:["Fica de olho: {t} ainda tá fraco. Vou puxar mais.","{t} tá pedindo carinho."],
 plano:["Esse é o mapa até a prova. Você só precisa olhar o dia de hoje.","Parece muito, mas é um dia por vez.","Marcadinho de feito é a melhor sensação."],
+mapas:["Mapa mental é pra bater o olho e lembrar. Lê em voz alta, que gruda.","Antes da prova, um mapa por dia já faz diferença.","Escolhe a matéria e passa o olho nos pontos-chave."],
 livre:["Modo bagunça organizada! Só pra testar.","Aqui é treino solto. Vale errar à vontade."],
 simulado:["Simulado: eu fico quietinho durante a prova. Boa!","Faz como se fosse o dia: sem consulta e sem celular."],
 notasp:["Teu raio-x. Olha as bolinhas vermelhas primeiro.","Número é informação, não julgamento.","Cada bolinha cheia é um assunto a menos pra temer."],

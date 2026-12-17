@@ -136,3 +136,56 @@ dialog.nuvem .nlinks{display:flex;gap:18px;margin:14px 0 0}
 dialog.nuvem .nlink{background:none;border:0;padding:0;color:var(--caneta);font:12px/32px Plex,monospace;letter-spacing:.07em;text-transform:uppercase;text-decoration:underline dotted;cursor:pointer}
 dialog.nuvem .nmsg{line-height:1.4;text-transform:none;letter-spacing:0;font-size:14px}
 dialog.nuvem .nmsg.ruim{color:var(--errado)}
+/* ---------- Mapas mentais (js/mapas.js) ---------- */
+/* Celular e iPad em pé: centro em cima e ramos em lista. Tela larga (e o PDF): ramos dos dois lados do centro, em tabela. */
+nav a:nth-child(6){background:#ffc2dc}
+.largo .caderno{max-width:min(1280px,calc(100vw - 80px))}
+@media(max-width:1090px){.largo .caderno{max-width:940px}}
+.mm-lista a{font:700 26px/32px Mao,cursive;color:var(--caneta);text-decoration:none}
+.mm-lista a:hover{text-decoration:underline}
+.mm-lista li span:nth-child(2){flex:none}
+.rot a{color:inherit}
+.mm{--linha:var(--fraca);--vao:14px;display:flex;flex-direction:column;margin-top:8px;font:16px/1.35 News,Georgia,serif;color:var(--tinta)}
+.mm-centro{order:-1;min-width:0}
+.mm-lado{min-width:0}
+.mm-ramo{min-width:0;overflow-wrap:break-word}
+.mm-centro span{display:block;position:relative;background:var(--caneta);color:var(--papel);font:700 28px/1.05 Mao,cursive;text-align:center;padding:14px 16px;border-radius:12px;box-shadow:3px 4px 0 var(--tinta);overflow-wrap:break-word}
+.mm-lado{display:block;padding-left:30px;margin-top:var(--vao)}
+.mm-ramo{--cor:#2340b8;--fundo:#e3e8ff;position:relative;background:var(--papel);border:2px solid var(--cor);border-radius:14px;box-shadow:3px 4px 0 var(--cor);padding:0 14px 12px}
+.mm-ramo+.mm-ramo{margin-top:var(--vao)}
+.mm-ramo::before,.mm-ramo::after{content:"";position:absolute;background:var(--linha)}
+.mm-ramo::after{left:-18px;width:16px;height:2px;top:50%;margin-top:-1px}
+.mm-ramo::before{left:-18px;width:2px;top:calc(-2px - var(--vao));bottom:-2px}
+.mm-lado.dir .mm-ramo:last-child::before{bottom:auto;height:calc(50% + 2px + var(--vao))}
+.mm-ramo h3{display:flex;gap:8px;align-items:center;margin:0 -14px 8px;padding:8px 12px;background:var(--fundo);border-bottom:2px solid var(--cor);border-radius:12px 12px 0 0;font:700 23px/1.1 Mao,cursive}
+.mm-n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--cor);color:var(--papel);font:500 12px/24px Plex,monospace;text-align:center}
+.mm-t{background:none;border:0;padding:0;font:inherit;color:var(--tinta);text-align:left;cursor:pointer;text-decoration:underline dotted var(--cor);text-underline-offset:4px}
+span.mm-t{text-decoration:none;cursor:auto}
+.mm-folhas,.mm-folhas ul{list-style:none;padding:0;margin:0}
+.mm-folhas>li{position:relative;padding:3px 0 3px 16px}
+.mm-folhas>li::before{content:"";position:absolute;left:2px;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--cor)}
+.mm-folhas ul{margin:3px 0 2px 2px;padding-left:10px;border-left:2px dotted var(--cor)}
+.mm-folhas ul li{font-size:.92em;color:var(--fraca);padding:1px 0}
+.mm-chave{margin-top:8px;padding:6px 10px;background:var(--marca);border-left:4px solid var(--errado);font:15px/1.35 News,Georgia,serif}
+.mm-chave b{display:block;font:500 10px/16px Plex,monospace;letter-spacing:.07em;text-transform:uppercase}
+.mm-ramo.c1{--cor:#1f7a45;--fundo:#dcf1e2}.mm-ramo.c2{--cor:#b93a27;--fundo:#fde2dc}.mm-ramo.c3{--cor:#8a5a00;--fundo:#fbedc9}.mm-ramo.c4{--cor:#7a3fb0;--fundo:#eee0fb}.mm-ramo.c5{--cor:#0f7a86;--fundo:#d8f1f3}.mm-ramo.c6{--cor:#b0306e;--fundo:#fbdcea}.mm-ramo.c7{--cor:#4d6b12;--fundo:#e7f0d2}.mm-ramo.c8{--cor:#a14f12;--fundo:#fbe4d2}.mm-ramo.c9{--cor:#36508f;--fundo:#dde5f5}
+:root[data-tema=noite] .mm-ramo{--cor:#93a6ff;--fundo:#262c4d}
+:root[data-tema=noite] .mm-ramo.c1{--cor:#74cf97;--fundo:#1d3a29}:root[data-tema=noite] .mm-ramo.c2{--cor:#ff8f76;--fundo:#47261f}:root[data-tema=noite] .mm-ramo.c3{--cor:#e6bd55;--fundo:#3f3418}:root[data-tema=noite] .mm-ramo.c4{--cor:#c9a2f2;--fundo:#352646}:root[data-tema=noite] .mm-ramo.c5{--cor:#6fd3dd;--fundo:#173a3e}:root[data-tema=noite] .mm-ramo.c6{--cor:#f394c0;--fundo:#45213a}:root[data-tema=noite] .mm-ramo.c7{--cor:#b6d77a;--fundo:#2d3a19}:root[data-tema=noite] .mm-ramo.c8{--cor:#f2a66d;--fundo:#45301c}:root[data-tema=noite] .mm-ramo.c9{--cor:#a9bcf0;--fundo:#262f4a}
+@media(min-width:1100px){
+.mm{display:table;width:100%;table-layout:fixed;margin-top:16px}
+.mm-lado{display:table-cell;vertical-align:middle;margin:0;padding:0}
+.mm-lado.esq{padding-right:26px}.mm-lado.dir{padding-left:26px}
+.mm-centro{display:table-cell;vertical-align:middle;width:222px;padding:0 26px}
+.mm-centro span{padding:22px 10px;border-radius:26px}
+.mm-centro span::before,.mm-centro span::after{content:"";position:absolute;top:50%;margin-top:-1px;width:26px;height:2px;background:var(--linha)}
+.mm-centro span::before{left:-26px}.mm-centro span::after{right:-26px}
+.mm-ramo::before{top:calc(-2px - var(--vao)/2);bottom:calc(-2px - var(--vao)/2)}
+.mm-lado .mm-ramo:first-child::before{top:50%}
+.mm-lado .mm-ramo:last-child::before,.mm-lado.dir .mm-ramo:last-child::before{bottom:auto;height:calc(50% + 2px + var(--vao)/2)}
+.mm-lado .mm-ramo:first-child:last-child::before{display:none}
+.mm-lado.esq .mm-ramo::before{left:auto;right:-28px}
+.mm-lado.esq .mm-ramo::after{left:auto;right:-28px;width:26px}
+.mm-lado.dir .mm-ramo::before{left:-28px}
+.mm-lado.dir .mm-ramo::after{left:-28px;width:26px}
+}
+@media print{#guia,#fx{display:none}.mm-ramo,.mm-centro span{box-shadow:none;break-inside:avoid}}

@@ -294,9 +294,9 @@ function desempenho(){
   if(LOCAL)$("#pdf").onclick=()=>print();
 }
 
-const ROTAS={hoje,plano,livre,simulado,desempenho,aula,anotar};
+const ROTAS={hoje,plano,livre,simulado,desempenho,aula,anotar,mapas};
 let primeira=true;
-function rota(){const r=location.hash.slice(1)||"hoje";sessao=null;clearInterval(relogio);if(!primeira)FX.virar();primeira=false;(ROTAS[r]||hoje)();document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+r));scrollTo(0,0)}
+function rota(){const[r,arg]=(location.hash.slice(1)||"hoje").split("/");sessao=null;clearInterval(relogio);document.body.classList.remove("largo");if(!primeira)FX.virar();primeira=false;(ROTAS[r]||hoje)(arg);document.querySelectorAll("nav a").forEach(a=>a.toggleAttribute("aria-current",a.hash==="#"+r));scrollTo(0,0)}
 addEventListener("hashchange",rota);
 document.querySelectorAll("header a").forEach(a=>a.addEventListener("click",()=>{if(a.hash===location.hash)rota()}));
 addEventListener("keydown",e=>{
