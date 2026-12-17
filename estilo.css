@@ -115,3 +115,14 @@ dialog.aula{max-width:min(640px,94vw);max-height:86vh;background:var(--papel);tr
 body{padding-bottom:110px}
 .espiral{pointer-events:none}
 @media(max-width:1090px){nav{position:relative;left:auto;top:auto;z-index:4}.espiral{top:64px}}
+
+/* Aulas ampliadas: pegadinhas, resumo e ponto-chave */
+.peg ol{padding-left:22px}.peg li{margin-bottom:12px}.peg li p{margin:0}
+.peg .fonte{font:13px/22px Plex,monospace;color:var(--fraca);margin-top:2px}
+.peg .fonte a{color:var(--caneta)}
+.resumo{margin-top:40px;padding:20px 24px 24px;border:2px solid var(--tinta);border-radius:6px;background:var(--papel);position:relative}
+.resumo h3{font:700 30px/32px Mao,cursive;color:var(--caneta);margin-bottom:8px}
+.resumo ul{padding-left:22px}.resumo li{margin-bottom:6px}
+.chave{margin-top:20px;padding:16px 18px;background:var(--marca);border-left:6px solid var(--errado);box-shadow:3px 4px 0 var(--tinta);transform:rotate(-.4deg)}
+.chave .rotulo{display:block;font:500 12px/20px Plex,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--tinta)}
+.chave p{font:700 24px/32px Mao,cursive;color:var(--tinta);margin:0}

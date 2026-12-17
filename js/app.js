@@ -144,7 +144,14 @@ function hoje(){
   Guia.diz(msg,botoes,innerWidth<900&&!!P);
 }
 function htmlAula(t){const a=AULAS[t];if(!a)return `<p>${esc(Guia.fala("semaula"))}</p>`;
-  return a.p.map(([h,x])=>`<h2>${esc(h)}</h2><p>${esc(x)}</p>`).join("")+`<section class="nota verde"><h3>Exemplo</h3><p>${esc(a.ex)}</p></section><section class="nota"><h3>Guarda isso</h3><ul style="padding-left:20px">${a.r.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`}
+  const lista=v=>(v||[]).map(x=>`<li>${esc(x)}</li>`).join("");
+  const link=u=>/^https:\/\/[^\s"<>]+$/.test(u||"")?` · <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">ver prova</a>`:"";
+  let h=a.p.map(([ti,x])=>`<h2>${esc(ti)}</h2><p>${esc(x)}</p>`).join("");
+  if(a.ex)h+=`<section class="nota verde"><h3>Exemplo</h3><p>${esc(a.ex)}</p></section>`;
+  if(a.r&&a.r.length)h+=`<section class="nota"><h3>Guarda isso</h3><ul style="padding-left:20px">${lista(a.r)}</ul></section>`;
+  if(a.peg&&a.peg.length)h+=`<section class="nota rosa peg"><h3>Pegadinhas da banca</h3><ol>${a.peg.map(g=>`<li><p>${esc(g.t)}</p><p class="fonte">Fonte: ${esc(g.f)}${link(g.u)}</p></li>`).join("")}</ol></section>`;
+  if(a.res&&a.res.length)h+=`<section class="resumo"><h3>Resumo</h3><ul>${lista(a.res)}</ul>${a.chave?`<div class="chave"><span class="rotulo">Ponto-chave</span><p>${esc(a.chave)}</p></div>`:""}</section>`;
+  return h}
 function aula(){
   const P=planoHoje(), p=P&&P.passos[P.i]; if(!p||p.tipo!=="teoria")return hoje();
   mostra(`<p class="rot">aula · <span id="relogio" class="relogio"></span></p><h1>${esc(nomeTopico(p.t))}</h1>${Guia.rabisco("aulap")}${htmlAula(p.t)}<div class="acoes"><button class="botao forte" id="li">Li e entendi →</button></div>`);
