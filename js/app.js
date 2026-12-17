@@ -2,7 +2,7 @@ const CHAVE="gmm-v1", PROVA=new Date(2027,0,24), INTERVALOS=[3,7,14,21], DESCANS
 const vazio=()=>({r:{},log:[],dias:{},contest:{},sim:[],tema:"dia",anim:null,perfil:null,plan:null,anot:{},visto:null});
 let S=vazio(), semGravar=false;
 try{S=Object.assign(vazio(),JSON.parse(localStorage.getItem(CHAVE)||"{}"))}catch(e){semGravar=true}
-const salvar=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(S))}catch(e){semGravar=true}};
+const salvar=()=>{S.em=Date.now();try{localStorage.setItem(CHAVE,JSON.stringify(S))}catch(e){semGravar=true}if(window.Nuvem)Nuvem.mudou()};
 const $=s=>document.querySelector(s), tela=$("#tela");
 const iso=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const mais=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
@@ -191,7 +191,7 @@ function responder(certeza){
   const q=a.q, ok=a.ops[a.sel].certa, ant=S.r[q.id]||{n:0,nivel:0};
   sessao.feitas++; if(ok)sessao.ok++;
   const g=grupo(q); sessao.porGrupo[g]=sessao.porGrupo[g]||[0,0]; sessao.porGrupo[g][0]+=ok?1:0; sessao.porGrupo[g][1]++;
-  S.log.push({d:iso(),q:q.id,ok,certeza,modo:sessao.modo});
+  S.log.push({d:iso(),t:Date.now(),q:q.id,ok,certeza,modo:sessao.modo});
   // Modo Livre e simulado: só os erros entram na revisão.
   if(sessao.modo==="plano"){
     const nivel=ok?(certeza?Math.min(ant.nivel+1,4):ant.nivel):0;
@@ -234,7 +234,7 @@ function fim(){
   if(s.modo==="simulado"){
     let soma=0,max=0; for(const g in s.porGrupo){const[a,t]=s.porGrupo[g];soma+=a/t*GRUPOS[g].pts;max+=GRUPOS[g].pts}
     const nota=Math.round(soma/max*100), rec=Math.max(0,...S.sim.map(x=>x.nota)), min=Math.round((Date.now()-s.inicio)/6e4);
-    S.sim.push({d:iso(),nota,n:s.feitas,min});salvar();
+    S.sim.push({d:iso(),t:Date.now(),nota,n:s.feitas,min});salvar();
     extra=`<div class="dia">${nota}</div><p class="rot">nota estimada de 0 a 100 · ${min} min · ${nota>rec?"novo recorde":"recorde "+rec}</p><div class="regua"><i style="transform:scaleX(${nota/100})"></i><s title="corte: 60"></s></div>
     <ul class="lista">${Object.entries(s.porGrupo).map(([g,[a,t]])=>`<li><span>${GRUPOS[g].nome}</span><span class="meta">${a} de ${t}</span></li>`).join("")}</ul>`;
   }
@@ -290,7 +290,7 @@ function desempenho(){
   tela.querySelectorAll(".t").forEach((t,i)=>FX.anima(t,[{opacity:0,transform:"scale(.2)"},{opacity:t.classList.contains("vazio")?.45:1,transform:"scale(1)"}],{delay:400+i*14,easing:"cubic-bezier(.34,1.7,.64,1)"}));
   const bk=$("#bk"), atual=JSON.stringify(S); bk.value=atual;
   $("#cop").onclick=async()=>{try{await navigator.clipboard.writeText(atual);$("#info").textContent="Copiado."}catch(e){bk.select();$("#info").textContent="Selecionei o texto: copie com Ctrl+C."}};
-  $("#imp").onclick=()=>{try{const d=JSON.parse(bk.value);if(!Array.isArray(d.log)||!d.r)throw 0;dialogo("Substituir o progresso atual por este backup?",()=>{S=Object.assign(vazio(),d);salvar();desempenho()})}catch(x){dialogo("Esse texto não é um backup válido.")}};
+  $("#imp").onclick=()=>{try{const d=JSON.parse(bk.value);if(!Array.isArray(d.log)||!d.r)throw 0;dialogo("Substituir o progresso atual por este backup?",()=>{S=Object.assign(vazio(),d);salvar();if(window.Nuvem)Nuvem.substituir();desempenho()})}catch(x){dialogo("Esse texto não é um backup válido.")}};
   if(LOCAL)$("#pdf").onclick=()=>print();
 }
 

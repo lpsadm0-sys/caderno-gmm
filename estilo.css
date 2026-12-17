@@ -126,3 +126,13 @@ body{padding-bottom:110px}
 .chave{margin-top:20px;padding:16px 18px;background:var(--marca);border-left:6px solid var(--errado);box-shadow:3px 4px 0 var(--tinta);transform:rotate(-.4deg)}
 .chave .rotulo{display:block;font:500 12px/20px Plex,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--tinta)}
 .chave p{font:700 24px/32px Mao,cursive;color:var(--tinta);margin:0}
+
+/* painel do progresso online */
+dialog.nuvem h3{margin:0 0 8px}
+dialog.nuvem label{display:block;margin-top:14px;font:12px/24px Plex,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--fraca)}
+dialog.nuvem input{display:block;width:100%;box-sizing:border-box;margin-top:4px;background:var(--papel);color:var(--tinta);border:2px dashed var(--fraca);border-radius:8px;padding:10px;font:18px/1.3 News,system-ui,sans-serif;text-transform:none;letter-spacing:0}
+dialog.nuvem .acoes{margin-top:18px}
+dialog.nuvem .nlinks{display:flex;gap:18px;margin:14px 0 0}
+dialog.nuvem .nlink{background:none;border:0;padding:0;color:var(--caneta);font:12px/32px Plex,monospace;letter-spacing:.07em;text-transform:uppercase;text-decoration:underline dotted;cursor:pointer}
+dialog.nuvem .nmsg{line-height:1.4;text-transform:none;letter-spacing:0;font-size:14px}
+dialog.nuvem .nmsg.ruim{color:var(--errado)}
