@@ -21,7 +21,7 @@ nav a:hover,nav a[aria-current]{transform:translateX(8px)}
 @media(max-width:1090px){nav{position:static;flex-direction:row;flex-wrap:wrap;gap:4px;padding:0 6px;align-items:flex-end}nav a{writing-mode:horizontal-tb;border-radius:10px 10px 0 0;margin:0;padding:10px 12px;font-size:19px}nav a:hover,nav a[aria-current]{transform:translateY(-4px)}}
 header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;min-height:96px}
 .marca{font:700 34px/1 Mao,cursive;color:var(--caneta);transform:rotate(-2deg)}
-.chaves{display:flex;gap:14px}
+.chaves{display:flex;flex-wrap:wrap;justify-content:flex-end;column-gap:14px}
 .chaves button,.rot,.meta{font:12px/32px Plex,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--fraca);background:none;border:0}
 .chaves button{cursor:pointer;text-decoration:underline dotted}
 h1{font:700 clamp(40px,7vw,64px)/64px Mao,cursive;color:var(--tinta)}
