@@ -142,6 +142,14 @@ var Nuvem = (function () {
       else if (vazioV(R[c])) o[c] = L[c];
       else o[c] = novoR ? R[c] : L[c];
     });
+    // bloco de notas à mão: cada folha fica com a versão mais recente dos dois lados
+    var bl = L.bloco, br = R.bloco;
+    if (bl || br) {
+      var fl = bl && Array.isArray(bl.f) ? bl.f : [], fr = br && Array.isArray(br.f) ? br.f : [], fo = [];
+      for (k = 0; k < Math.max(fl.length, fr.length); k++) fo.push(!fr[k] || (fl[k] && (+fl[k].em || 0) >= (+fr[k].em || 0)) ? fl[k] : fr[k]);
+      var bn = !bl || (br && (+br.em || 0) > (+bl.em || 0)) ? br : bl;
+      o.bloco = { v: 1, em: Math.max(+(bl && bl.em) || 0, +(br && br.em) || 0), i: +bn.i || 0, f: fo };
+    }
     o.em = Math.max(+L.em || 0, +R.em || 0);
     return o;
   }
@@ -150,6 +158,7 @@ var Nuvem = (function () {
   var fila = null, ocupado = false, deNovo = false, soLocal = false, estado = "", ultima = null, erro = "";
   function gravarLocal() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
   function redesenhar() {
+    try { if (window.Bloco) Bloco.atualiza(); } catch (e) {}
     try {
       var r = location.hash.slice(1) || "hoje";
       var foco = document.activeElement && /^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName);

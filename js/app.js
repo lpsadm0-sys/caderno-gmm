@@ -300,7 +300,7 @@ function rota(){const[r,arg]=(location.hash.slice(1)||"hoje").split("/");sessao=
 addEventListener("hashchange",rota);
 document.querySelectorAll("header a").forEach(a=>a.addEventListener("click",()=>{if(a.hash===location.hash)rota()}));
 addEventListener("keydown",e=>{
-  if(document.querySelector("dialog,.abertura:not(.saindo)")||!sessao||!sessao.atual||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(document.querySelector("dialog,.abertura:not(.saindo)")||(window.Bloco&&Bloco.aberto)||!sessao||!sessao.atual||e.ctrlKey||e.metaKey||e.altKey)return;
   const k="abcde".indexOf(e.key.toLowerCase());
   if(k>=0)marcar(k); else if(e.key==="1")responder(true); else if(e.key==="2"&&sessao.modo!=="simulado")responder(false);
 });

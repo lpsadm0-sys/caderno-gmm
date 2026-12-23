@@ -10,12 +10,14 @@ const Guia=(()=>{
   }
   function montar(){
     caixa=document.createElement("aside");caixa.id="guia";
-    caixa.innerHTML='<button class="lapis" aria-label="Abrir ou fechar o guia">✎</button><div class="bilhete"><p class="texto" aria-live="polite"></p><div class="resp"></div></div>';
+    caixa.innerHTML='<button class="lapis" aria-label="Abrir o bloco de notas" title="Bloco de notas">✎</button><div class="bilhete"><p class="texto" aria-live="polite" title="Toque para fechar o recado"></p><div class="resp"></div></div>';
     document.body.append(caixa);
-    caixa.querySelector(".lapis").onclick=()=>{const fechado=caixa.classList.toggle("fechado");if(!fechado&&!caixa.querySelector(".texto").textContent)diz(fala("cutuca"))};
+    // O lápis abre o bloco de notas à mão livre; o recado do guia continua aparecendo sozinho e reabre pelo 💬 do bloco.
+    caixa.querySelector(".lapis").onclick=()=>{if(window.Bloco)Bloco.abrir();else abre()};
     caixa.querySelector(".texto").onclick=termina;
   }
-  function termina(){clearInterval(timer);caixa.querySelector(".texto").textContent=cheio}
+  function termina(){const t=caixa.querySelector(".texto");if(t.textContent!==cheio){clearInterval(timer);t.textContent=cheio}else recolhe()}
+  function abre(){if(!caixa)montar();clearTimeout(sono);caixa.classList.remove("fechado");if(!caixa.querySelector(".texto").textContent)diz(fala("cutuca"))}
   // botoes: [[rótulo, função]]
   function diz(texto,botoes=[],recolhido){
     if(!caixa)montar(); clearInterval(timer); clearTimeout(sono); cheio=texto;
@@ -29,5 +31,6 @@ const Guia=(()=>{
   }
   const rabisco=(k,v)=>`<p class="rabisco">✎ ${fala(k,v)}</p>`;
   const recolhe=()=>caixa&&caixa.classList.add("fechado");
-  return {fala,diz,rabisco,recolhe};
+  if(document.body){montar();caixa.classList.add("fechado")} // o lápis fica sempre no canto, em todas as abas
+  return {fala,diz,rabisco,recolhe,abre};
 })();

@@ -24,3 +24,7 @@ Com `js/config.js` vazio, o caderno salva só no aparelho (localStorage). Preenc
 4. Em **Authentication > URL Configuration**: Site URL `https://lpsadm0-sys.github.io/caderno-gmm/` e, em Redirect URLs, adicione `https://lpsadm0-sys.github.io/**`. Assim os links de confirmação e de senha nova voltam para o caderno.
 
 O código da sincronização está em `js/nuvem.js`. Cada conta grava uma linha por caderno na tabela `progresso`, e só o dono lê e grava a própria linha.
+
+## Bloco de notas à mão livre
+
+O lápis amarelo do canto abre um bloco pautado em tela cheia para escrever com a caneta (Apple Pencil) ou com o dedo (`js/bloco.js`). Tem 4 cores, 3 espessuras, borracha, desfazer e refazer, limpar a folha e até 30 folhas. Quando o iPad reconhece a caneta, só ela risca e a mão pode encostar na tela; o botão **✋ Dedo** volta a deixar o dedo escrever. O que você escreve fica salvo no aparelho e, com login, vai para a nuvem junto com o progresso (campo `bloco`, sem mudar a tabela). Se dois aparelhos escreverem, cada folha fica com a versão mais recente. O recado do guia continua aparecendo sozinho; para revê-lo, toque em **💬** no bloco. Para fechar um recado, toque nele.
