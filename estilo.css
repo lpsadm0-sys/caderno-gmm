@@ -240,3 +240,21 @@ html.com-bloco,html.com-bloco body{overflow:hidden}
 .b-folha canvas{display:block;touch-action:none;-webkit-user-select:none;user-select:none}
 .b-aviso{position:absolute;left:50%;bottom:18px;transform:translateX(-50%) rotate(-1deg);width:max-content;max-width:min(520px,90%);background:var(--nota1);color:var(--tinta);font:500 22px/26px Mao,cursive;padding:10px 16px;box-shadow:0 10px 24px #0007;pointer-events:none}
 @media print{#bloco{display:none}}
+
+/* ---------- Riscos em cima do texto (js/riscos.js) ---------- */
+:root{--grifo:#ffd21f}:root[data-tema=noite]{--grifo:#d9b625}
+#riscos{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:hidden}
+#riscos path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#riscos .grifo{opacity:.42}
+#r-barra{position:fixed;left:14px;bottom:14px;z-index:14;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 100px);padding:6px;background:var(--papel);border-radius:14px;box-shadow:0 4px 16px #0007;-webkit-user-select:none;user-select:none}
+#r-barra .b-bt{min-height:44px;white-space:nowrap}
+#r-barra .b-bt[data-a=liga]{flex:none}
+.r-mais{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.r-mais[hidden]{display:none}
+.riscando body{padding-bottom:160px}
+.riscando .folha-viva *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.riscando .folha-viva textarea{-webkit-user-select:text;user-select:text}
+.riscando .folha-viva{cursor:crosshair}
+.riscando .folha-viva :disabled{pointer-events:none}
+.risca-dedo .folha-viva,.risca-dedo .folha-viva *,.caneta-perto .folha-viva,.caneta-perto .folha-viva *{touch-action:none}
+@media(max-width:700px){.r-mais{flex-wrap:nowrap;overflow-x:auto;padding:4px;scrollbar-width:none}.r-mais>*{flex:none}}
+@media print{#r-barra{display:none}}

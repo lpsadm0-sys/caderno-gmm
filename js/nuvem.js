@@ -150,6 +150,13 @@ var Nuvem = (function () {
       var bn = !bl || (br && (+br.em || 0) > (+bl.em || 0)) ? br : bl;
       o.bloco = { v: 1, em: Math.max(+(bl && bl.em) || 0, +(br && br.em) || 0), i: +bn.i || 0, f: fo };
     }
+    // riscos em cima do texto: cada página fica com a versão mais recente dos dois lados
+    var cl = L.riscos || {}, cr = R.riscos || {};
+    if (L.riscos || R.riscos) {
+      o.riscos = {};
+      for (k in cr) o.riscos[k] = cr[k];
+      for (k in cl) if (!cr[k] || (+(cl[k] && cl[k].em) || 0) >= (+(cr[k] && cr[k].em) || 0)) o.riscos[k] = cl[k];
+    }
     o.em = Math.max(+L.em || 0, +R.em || 0);
     return o;
   }
@@ -159,6 +166,7 @@ var Nuvem = (function () {
   function gravarLocal() { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
   function redesenhar() {
     try { if (window.Bloco) Bloco.atualiza(); } catch (e) {}
+    try { if (window.Riscos) Riscos.atualiza(); } catch (e) {}
     try {
       var r = location.hash.slice(1) || "hoje";
       var foco = document.activeElement && /^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName);

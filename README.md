@@ -28,3 +28,7 @@ O código da sincronização está em `js/nuvem.js`. Cada conta grava uma linha 
 ## Bloco de notas à mão livre
 
 O lápis amarelo do canto abre um bloco pautado em tela cheia para escrever com a caneta (Apple Pencil) ou com o dedo (`js/bloco.js`). Tem 4 cores, 3 espessuras, borracha, desfazer e refazer, limpar a folha e até 30 folhas. Quando o iPad reconhece a caneta, só ela risca e a mão pode encostar na tela; o botão **✋ Dedo** volta a deixar o dedo escrever. O que você escreve fica salvo no aparelho e, com login, vai para a nuvem junto com o progresso (campo `bloco`, sem mudar a tabela). Se dois aparelhos escreverem, cada folha fica com a versão mais recente. O recado do guia continua aparecendo sozinho; para revê-lo, toque em **💬** no bloco. Para fechar um recado, toque nele.
+
+## Riscar em cima do texto
+
+O botão **✎ Riscar**, no canto de baixo à esquerda, deixa escrever e grifar com a caneta em cima do texto de qualquer página (`js/riscos.js`). Liga sozinho na primeira vez que a caneta encosta. A caneta risca, o dedo rola a página e um toque curto num botão continua funcionando. Tem caneta, marca-texto, borracha, cinco cores, desfazer e limpar; com **✋ Dedo**, um dedo risca e dois rolam. Os riscos ficam presos ao parágrafo e são salvos junto com o progresso (campo `riscos`, sem mudar a tabela). A mesma aula mostra os mesmos riscos no plano e no Material. Nas questões eles valem só naquela vez, para não entregar a resposta na revisão; na página Hoje, só no dia.
