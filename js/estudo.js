@@ -13,13 +13,14 @@ function estudo(arg){
   const ds=DISCIPLINAS.filter(d=>topicosDe(d).length), todas=ds.flatMap(topicosDe), n=todas.filter(lida).length;
   Guia.diz(Guia.fala("estudo"),[],true);
   mostra(`<h1>Material de estudo</h1><p>Todas as aulas do caderno, separadas por matéria, para ler quando quiser. O plano continua trazendo cada aula no dia dela. O que você marcar como lido aqui ou no plano conta nos dois lugares.</p>
+  <p class="c2p-av"><b class="marcador c2p">2 provas</b> A aula também cai na prova de ${COMUM.outra}. Com <b class="marcador c2p parte">2 provas: parte</b>, só um pedaço dela cai, e a aula diz qual. São ${todas.filter(nasDuas).length} das ${todas.length} aulas.</p>
   <p class="meta">${n} de ${todas.length} aulas lidas</p>
   <ul class="lista es-lista">${ds.map(d=>{const ts=topicosDe(d),k=ts.filter(lida).length;return `<li><a href="#estudo/${d.id}">${esc(d.nome)}</a><span class="meta">${k===ts.length?"✓ ":""}${k} de ${ts.length} lidas</span></li>`}).join("")}</ul>`);
 }
 function estudoMateria(id){
   const d=disc(id), ts=topicosDe(d);
   mostra(`<p class="rot"><a href="#estudo">← todas as matérias</a></p><h1>${esc(d.nome)}</h1><p class="meta">${ts.filter(lida).length} de ${ts.length} aulas lidas</p>
-  <ul class="lista es-lista">${ts.map(t=>`<li><span class="es-n">${t.split(":")[1]}.</span><a href="#estudo/${t}">${esc(nomeTopico(t))}</a><span class="meta">${lida(t)?"✓ lida":esPags()[t]?"parou na pág. "+esPags()[t]:""}</span></li>`).join("")}</ul>`);
+  <ul class="lista es-lista">${ts.map(t=>`<li><span class="es-n">${t.split(":")[1]}.</span><a href="#estudo/${t}">${esc(nomeTopico(t))}${marca2(t)}</a><span class="meta">${lida(t)?"✓ lida":esPags()[t]?"parou na pág. "+esPags()[t]:""}</span></li>`).join("")}</ul>`);
 }
 // Aula em páginas: cada seção do texto é uma página, com um desenho; depois exemplo e "guarda isso",
 // as pegadinhas (de 3 em 3) e o resumo. Todas as páginas ficam na tela e só a atual aparece, para os riscos
@@ -47,7 +48,7 @@ function estudoAula(t,pedida){
   let atual=Math.min(Math.max(1,pedida||esPags()[t]||1),N);
   const fimBotoes=()=>`<button class="botao${lida(t)?" sec":" forte"}" id="es-lido">${lida(t)?"✓ Lida · desmarcar":"Marcar como lida"}</button>${prox?`<a class="botao sec" href="#estudo/${prox}">Próxima aula →</a>`:`<a class="botao sec" href="#estudo/${d.id}">Voltar às aulas</a>`}`;
   const pontos=()=>pg.map((_,k)=>`<button type="button" class="es-ponto" data-p="${k+1}" aria-label="Ir para a página ${k+1}"></button>`).join("");
-  mostra(`<p class="rot"><a href="#estudo/${d.id}">← ${esc(d.nome)}</a> · aula ${i+1} de ${ts.length}</p><h1>${esc(nomeTopico(t))}</h1>
+  mostra(`<p class="rot"><a href="#estudo/${d.id}">← ${esc(d.nome)}</a> · aula ${i+1} de ${ts.length}</p><h1>${esc(nomeTopico(t))}</h1>${aviso2(t)}
   <div class="acoes es-topo"><button type="button" class="botao mini sec" data-ir="-1" aria-label="Página anterior">‹</button><span class="es-num" aria-live="polite"></span><button type="button" class="botao mini sec" data-ir="1" aria-label="Próxima página">›</button></div>
   <div class="es-livro">${pg.map((h,k)=>`<section class="es-pg" data-pg="${k+1}"${k+1===atual?"":" hidden"}>${h}${k===N-1?`<div class="acoes" id="es-acoes">${fimBotoes()}</div>`:""}</section>`).join("")}</div>
   <div class="acoes es-pag"><button type="button" class="botao sec" data-ir="-1">← Voltar página</button><span class="es-pontos">${pontos()}</span><button type="button" class="botao forte" data-ir="1">Avançar página →</button></div>

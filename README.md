@@ -10,6 +10,10 @@ Cópia pessoal do caderno, com o bloco das leis municipais de Marabá completo (
 
 A aba **Mapas** tem um mapa mental por matéria, feito a partir das aulas do caderno: cada tópico vira um ramo com o essencial e o ponto-chave, e tocar no nome do tópico abre a aula. Os dados ficam em `dados/mapas.js` e o desenho em `js/mapas.js` (só HTML e CSS, sem biblioteca). `mapas-mentais.pdf` é a versão para imprimir em A4.
 
+## Aulas das duas provas
+
+A marca **2 provas** mostra as aulas que também caem no concurso da Guarda de Imperatriz, pelos dois editais de 2026. Aparece na aba Material, no plano, no roteiro do dia e no alto da aula. Quando está escrito **2 provas: parte**, só um pedaço da aula cai nas duas, e a aula diz qual. A lista fica em `dados/comum.js`.
+
 ## Tela acesa
 
 O botão **Tela acesa** no cabeçalho impede que o iPad ou o celular apague e bloqueie a tela sozinho enquanto o caderno está aberto (vem ligado). A tela só bloqueia quando você aperta o botão de bloquear do aparelho, sai do caderno ou desliga a opção. A escolha fica salva só no aparelho. Usa a Screen Wake Lock API e, onde ela não funciona (app na tela de início antes do iOS 18.4, arquivo aberto direto no aparelho), um vídeo mudo e invisível em repetição (`js/telaacesa.js`). O Safari só liga depois do primeiro toque na página.
