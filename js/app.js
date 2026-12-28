@@ -42,7 +42,7 @@ function dialogo(msg,sim){
   d.showModal();
 }
 // pag: nome da página para os riscos da caneta; "" = tela de passagem, que não guarda riscos.
-const paginaAtual=()=>{const r=location.hash.slice(1)||"hoje";if(r!=="aula")return r.replace("estudo/","").replace(/^anotar$/,"");const P=planoHoje(),p=P&&P.passos[P.i];return p&&p.t||""};
+const paginaAtual=()=>{const r=location.hash.slice(1)||"hoje";if(r!=="aula")return r.replace("estudo/","").replace(/@\d+$/,"").replace(/^anotar$/,"");const P=planoHoje(),p=P&&P.passos[P.i];return p&&p.t||""};
 function mostra(html,pag=paginaAtual()){tela.innerHTML=html;if(window.Riscos)Riscos.pagina(pag);FX.escrever(tela.firstElementChild?.matches(".pagina")?tela.firstElementChild:tela)}
 
 /* ---------- telas ---------- */

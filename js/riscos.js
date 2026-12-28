@@ -4,7 +4,7 @@
 // a nuvem fica com a versão mais recente de cada página. Questões são da vez: não ficam guardadas (voltam limpas).
 const Riscos=(()=>{
   const PREF="gmm-riscos-pref", BL="h1,h2,h3,p,li,.alt,.carimbo,.numeros,.fileira,.chips,.mm-centro,.data";
-  const CORES={caneta:"Azul",errado:"Vermelha",certo:"Verde",tinta:"Preta",grifo:"Amarela"};
+  const CORES={caneta:"Azul",errado:"Vermelha",certo:"Verde",tinta:"Preta",grifo:"Amarela",fucsia:"Rosa fúcsia",cana:"Verde cana"};
   let pref={on:false,viu:false,f:"p",cor:{p:"caneta",m:"grifo"},dedo:false};
   try{Object.assign(pref,JSON.parse(localStorage.getItem(PREF)||"{}"))}catch(e){}
   const guardaPref=()=>{try{localStorage.setItem(PREF,JSON.stringify(pref))}catch(e){}};
@@ -160,7 +160,7 @@ const Riscos=(()=>{
   q("liga").onclick=()=>{ligar(!pref.on);if(pref.on)Guia.diz("Risca com a caneta em cima do texto; o dedo continua rolando a página. Se a caneta só rolar, liga o ✋ Dedo.")};
   q("volta").onclick=voltar;
   q("dedo").onclick=()=>{pref.dedo=!pref.dedo;guardaPref();ui();if(pref.dedo)Guia.diz("Agora um dedo risca e dois dedos rolam a página.")};
-  q("limpa").onclick=()=>{if(!lista().length)return;muda([]);pintar();ui();Guia.diz("Página limpa. Se foi sem querer, toca em ↶.")};
+  q("limpa").onclick=()=>{const vis=new Set(visiveis.map(v=>v.t));if(!vis.size)return;muda(lista().filter(t=>!vis.has(t)));pintar();ui();Guia.diz("Página limpa. Se foi sem querer, toca em ↶.")};
   barra.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{pref.f=b.dataset.f;guardaPref();ui()});
   barra.querySelectorAll("[data-cor]").forEach(b=>b.onclick=()=>{if(pref.f==="b")pref.f="p";pref.cor[pref.f]=b.dataset.cor;guardaPref();ui()});
 

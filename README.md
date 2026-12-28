@@ -32,3 +32,9 @@ O lápis amarelo do canto abre um bloco pautado em tela cheia para escrever com 
 ## Riscar em cima do texto
 
 O botão **✎ Riscar**, no canto de baixo à esquerda, deixa escrever e grifar com a caneta em cima do texto de qualquer página (`js/riscos.js`). Liga sozinho na primeira vez que a caneta encosta. A caneta risca, o dedo rola a página e um toque curto num botão continua funcionando. Tem caneta, marca-texto, borracha, cinco cores, desfazer e limpar; com **✋ Dedo**, um dedo risca e dois rolam. Os riscos ficam presos ao parágrafo e são salvos junto com o progresso (campo `riscos`, sem mudar a tabela). A mesma aula mostra os mesmos riscos no plano e no Material. Nas questões eles valem só naquela vez, para não entregar a resposta na revisão; na página Hoje, só no dia.
+
+## Material em páginas
+
+Na aba **Material**, cada aula é lida em páginas na vertical: cada seção do texto é uma página com um desenho do tema, depois vêm o exemplo e o "guarda isso", as pegadinhas (de 3 em 3) e o resumo com o ponto-chave e o botão **Marcar como lida**. Os botões **← Voltar página** e **Avançar página →** (e as setas ‹ › no topo, os pontinhos e as setas do teclado) trocam de página; na primeira e na última página eles levam à aula anterior e à próxima. A página atual fica no endereço (`#estudo/esp-adm:1@3`) e o caderno lembra onde você parou em cada aula (só no aparelho). Os desenhos estão em `js/ilustra.js` (SVG feitos para o caderno, escolhidos pelo título e pelo começo do texto de cada página). Os riscos da caneta continuam presos aos mesmos parágrafos do plano, e **Limpar** apaga só os riscos da página que está na tela.
+
+O marca-texto e a caneta têm também as cores **rosa fúcsia** e **verde cana**.
