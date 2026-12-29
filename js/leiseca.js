@@ -58,6 +58,13 @@ const LeiSeca=(()=>{
     if(b)b.onclick=()=>{marca(i,true);Guia.diz(nLidos()===LEISECA.dias.length?"Você leu a lei seca inteira. Agora é revisar os ★.":`Dia ${n} lido. Amanhã tem o dia ${n+1}.`);location.hash="#lei"};
     if(u)u.onclick=()=>{marca(i,false);dia(n)};
   }
-  return {indice,dia,proximo,lido};
+  // Botão nas aulas (Material, plano e janela de aula) que leva ao texto da lei na Lei seca
+  function linkAula(t){
+    const ids=(LEISECA.aulas&&LEISECA.aulas[t])||[];
+    return ids.map(id=>{const l=LEISECA.leis[id];if(!l)return "";
+      const n=LEISECA.dias.findIndex(d=>d.some(p=>p[0]===id));if(n<0)return "";
+      return `<p class="ls-aula"><a class="botao sec" href="#lei/${n+1}" onclick="var d=this.closest('dialog');if(d)d.close()">Ler o texto ${/^Decreto/.test(l.curto)?"do":"da"} ${e(l.curto)} (Lei seca, dia ${n+1}) →</a></p>`}).join("");
+  }
+  return {indice,dia,proximo,lido,linkAula};
 })();
 function lei(arg){return arg&&/^\d+$/.test(arg)?LeiSeca.dia(+arg):LeiSeca.indice()}

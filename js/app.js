@@ -153,6 +153,7 @@ function htmlAula(t){const a=AULAS[t];if(!a)return `<p>${esc(Guia.fala("semaula"
   if(a.r&&a.r.length)h+=`<section class="nota"><h3>Guarda isso</h3><ul style="padding-left:20px">${lista(a.r)}</ul></section>`;
   if(a.peg&&a.peg.length)h+=`<section class="nota rosa peg"><h3>Pegadinhas da banca</h3><ol>${a.peg.map(g=>`<li><p>${esc(g.t)}</p><p class="fonte">Fonte: ${esc(g.f)}${link(g.u)}</p></li>`).join("")}</ol></section>`;
   if(a.res&&a.res.length)h+=`<section class="resumo"><h3>Resumo</h3><ul>${lista(a.res)}</ul>${a.chave?`<div class="chave"><span class="rotulo">Ponto-chave</span><p>${esc(a.chave)}</p></div>`:""}</section>`;
+  if(typeof LeiSeca!=="undefined"&&LeiSeca.linkAula)h=LeiSeca.linkAula(t)+h;
   return h}
 function aula(){
   const P=planoHoje(), p=P&&P.passos[P.i]; if(!p||p.tipo!=="teoria")return hoje();
