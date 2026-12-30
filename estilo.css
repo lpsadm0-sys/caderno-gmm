@@ -290,3 +290,44 @@ html.com-bloco,html.com-bloco body{overflow:hidden}
 .c2p.parte{background:none;border-style:dashed;border-color:var(--fraca)}
 .c2p-av{margin-top:8px;font-size:17px;line-height:26px;color:var(--fraca)}
 .c2p-av .c2p{margin-right:4px}
+
+/* ---------- Mapa de Marabá nas aulas de bairros (js/mapa-maraba.js) ---------- */
+:root{--mm-agua:#9fd0ea;--mm-margem:#5a9fc4;--mm-rio:#2a6f97;--mm-via:#d9653b}
+:root[data-tema=noite]{--mm-agua:#1f4a63;--mm-margem:#3d7ea3;--mm-rio:#8cc8ec;--mm-via:#e3804f}
+.es-mapa{margin:16px 0 24px}
+.mm-abre{display:block;width:100%;padding:0;border:2px solid var(--tinta);border-radius:6px;background:var(--papel);cursor:zoom-in;position:relative;overflow:hidden;box-shadow:3px 4px 0 var(--tinta)}
+.mm-mapa{display:block;width:100%;height:auto}
+.mm-lupa{position:absolute;right:8px;bottom:8px;font:12px/1 Plex,monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta);background:var(--papel);border:1px solid var(--fraca);border-radius:4px;padding:6px 8px}
+.es-mapa figcaption,.mm-leg{font:13px/20px Plex,monospace;color:var(--fraca);margin-top:8px}
+.mm-terra{fill:var(--papel)}
+.mm-agua{fill:var(--mm-agua);stroke:var(--mm-margem);stroke-width:1}
+.mm-via{fill:none;stroke:var(--mm-via);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.mm-via.on{stroke:var(--errado);stroke-width:10}
+.mm-ferro-b{fill:none;stroke:var(--tinta);stroke-width:4}
+.mm-ferro{fill:none;stroke:var(--papel);stroke-width:2;stroke-dasharray:8 8}
+.mm-mapa text{font-family:News,Georgia,serif;font-size:15px;fill:var(--tinta)}
+.mm-mapa .mm-rio{fill:var(--mm-rio);font-style:italic;font-size:21px}
+.mm-mapa .mm-rod,.mm-mapa .mm-fer,.mm-mapa .mm-pt{font-family:Plex,monospace;font-size:16px;fill:var(--fraca);paint-order:stroke;stroke:var(--papel);stroke-width:4}
+.mm-nuc circle{fill:var(--fraca);stroke:var(--papel);stroke-width:3}
+.mm-nuc.on circle{fill:var(--caneta)}
+.mm-mapa .mm-n{font-family:Mao,cursive;font-weight:700;font-size:30px;paint-order:stroke;stroke:var(--papel);stroke-width:6;stroke-linejoin:round}
+.mm-mapa .mm-nuc:not(.on) .mm-n{fill:var(--fraca)}
+.mm-mapa .mm-nuc.on .mm-n{fill:var(--caneta)}
+.mm-mapa .mm-s{font-size:17px;paint-order:stroke;stroke:var(--papel);stroke-width:4}
+.mm-aero circle{fill:var(--fraca)}
+.mm-mapa .mm-aero text{font-family:Plex,monospace;font-size:16px;fill:var(--fraca)}
+.mm-mapa .mm-mn text{font-weight:500;font-size:20px;paint-order:stroke;stroke:var(--papel);stroke-width:4}
+.mm-mapa .mm-mn.on text{fill:var(--caneta)}
+.mm-mapa .mm-mn:not(.on) text{fill:var(--fraca)}
+.mm-mapa .mm-mn .mm-s{font-size:17px}
+.mm-nota rect{fill:var(--marca);stroke:var(--tinta);stroke-width:1.5}
+.mm-mapa .mm-nota text{font-size:17px}
+.mm-norte path{fill:var(--tinta)}
+.mm-mapa .mm-norte text{font-family:Plex,monospace;font-size:14px}
+.mm-escala path{stroke:var(--tinta);stroke-width:3;fill:none}
+.mm-mapa .mm-escala text{font-family:Plex,monospace;font-size:16px}
+dialog.mm-grande{width:96vw;max-width:96vw;max-height:94vh;padding:12px;background:var(--papel);color:var(--tinta);border:0;border-radius:8px}
+dialog.mm-grande::backdrop{background:#000a}
+.mm-rolo{overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+.mm-rolo .mm-mapa{width:max(100%,900px)}
+@media print{.mm-lupa{display:none}}

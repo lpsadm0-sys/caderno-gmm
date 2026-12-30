@@ -34,7 +34,8 @@ function paginasAula(t){
   const link=u=>/^https:\/\/[^\s"<>]+$/.test(u||"")?` · <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">ver prova</a>`:"";
   const pg=[], usados=[];
   const tem=typeof Ilustra!=="undefined", fig=(ti,x)=>{if(!tem)return "";const k=Ilustra.escolhe(mat,ti,x,usados[usados.length-1]);usados.push(k);return Ilustra.svg(k)}, so=k=>tem?Ilustra.svg(k):"";
-  a.p.forEach(([ti,x])=>pg.push(`<h2>${esc(ti)}</h2>${fig(ti,x)}<p>${esc(x)}</p>`));
+  const mapa=ti=>typeof MapaMaraba!=="undefined"?MapaMaraba.figura(t,ti):""; // aulas de bairros: o mapa da cidade no lugar do desenho
+  a.p.forEach(([ti,x])=>pg.push(`<h2>${esc(ti)}</h2>${mapa(ti)||fig(ti,x)}<p>${esc(x)}</p>`));
   if(a.ex||(a.r&&a.r.length))pg.push(so("lampada")+(a.ex?`<section class="nota verde"><h3>Exemplo</h3><p>${esc(a.ex)}</p></section>`:"")+(a.r&&a.r.length?`<section class="nota"><h3>Guarda isso</h3><ul style="padding-left:20px">${li(a.r)}</ul></section>`:""));
   const peg=a.peg||[], por=peg.length<=4?4:3;
   for(let i=0;i<peg.length;i+=por){const n=Math.ceil(peg.length/por), k=i/por+1;
