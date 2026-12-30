@@ -8,8 +8,8 @@ const MapaMaraba=(()=>{
   const VIAS={br230:"M400 695 L480 703 L520 670 L555 625 L565 590 L580 565 L680 563 L775 610 L805 625 L830 630 L1000 680 L1140 705 L1200 722",pa150:"M805 625 L800 600 L790 560 L775 490 L770 440 L775 415 L835 325 L830 295 L815 260 L812 240 L820 200",br155:"M805 625 L800 640 L805 700 L800 750 L810 800 L812 880",ferro:"M660 880 L700 810 L760 710 L800 650 L822 600 L825 560 L795 500 L790 430 L850 320 L880 265 L910 245 L1000 200"};
   const NUC=[
     {id:"pioneira",nome:"Marabá Pioneira",x:515,y:578,lx:505,ly:532,a:"middle",sub:"Velha Marabá · pontal dos rios"},
-    {id:"nova",nome:"Nova Marabá",x:700,y:520,lx:712,ly:510,a:"start",sub:"folhas numeradas"},
-    {id:"cidade",nome:"Cidade Nova",x:612,y:690,lx:624,ly:700,a:"start",sub:"além do Itacaiúnas"},
+    {id:"nova",nome:"Nova Marabá",x:700,y:520,lx:714,ly:512,a:"start",sub:"folhas numeradas"},
+    {id:"cidade",nome:"Cidade Nova",x:612,y:690,lx:626,ly:700,a:"start",sub:"além do Itacaiúnas"},
     {id:"saofelix",nome:"São Félix",x:810,y:278,lx:796,ly:290,a:"end",sub:"outra margem do Tocantins"}
   ];
   function svg(dest){
@@ -25,13 +25,13 @@ const MapaMaraba=(()=>{
 ${via("br155","")}${via("pa150","")}${via("br230","")}
 <text class="mm-rio" transform="translate(640 400) rotate(-22)">Rio Tocantins</text>
 <text class="mm-rio" transform="translate(1035 440) rotate(-6)">Rio Tocantins</text>
-<text class="mm-rio" transform="translate(628 790) rotate(-40)">Rio Itacaiúnas</text>
+<text class="mm-rio" transform="translate(546 874) rotate(-30)">Rio Itacaiúnas</text>
 <text class="mm-rod" transform="translate(1010 676) rotate(10)">BR-230 (Transamazônica)</text>
 <text class="mm-rod" x="822" y="845">BR-155</text>
-<text class="mm-rod" x="460" y="690">BR-230</text>
+<text class="mm-rod" x="440" y="694">BR-230</text>
 <text class="mm-fer" transform="translate(690 856) rotate(-58)">Ferrovia Carajás</text>
 <text class="mm-pt" x="852" y="372">ponte rodoferroviária</text>
-<g class="mm-aero"><circle cx="493" cy="662" r="4"/><text x="486" y="650" text-anchor="end">aeroporto</text></g>
+<g class="mm-aero"><circle cx="493" cy="662" r="4"/><text x="500" y="656">aeroporto</text></g>
 <g class="mm-mn${mn?" on":""}"><text x="806" y="219" text-anchor="end">↑ Morada Nova</text><text x="806" y="240" text-anchor="end" class="mm-s">a uns 11 km, pela PA-150</text></g>
 ${nuc}
 ${dest==="industrial"?`<g class="mm-nota"><rect x="830" y="752" width="362" height="78" rx="6"/><text x="842" y="782">Distrito Industrial: às margens da</text><text x="842" y="812">antiga PA-150 (BR-155) e da BR-230</text></g>`:""}
